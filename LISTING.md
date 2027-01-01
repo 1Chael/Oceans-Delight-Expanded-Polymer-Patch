@@ -7,7 +7,7 @@ Environment: server
 Minecraft / loader / version / release type: Minecraft 26.2 / Fabric / 1.0.0 / release candidate until vanilla-client tests pass
 Dependencies: Fabric Loader >=0.19.5, Java >=25, Fabric API, Polymer 0.17.5+26.2, Farmer's Delight Refabricated, Ocean's Delight: Expanded
 License: MIT (patch source); upstream dependencies retain their own licenses
-Source URL / issue URL: source repository not created; issue URL not set
+Source URL / issue URL: https://github.com/1Chael/Oceans-Delight-Expanded-Polymer-Patch (private; visibility change and any public release await user go); issue URL not set
 Changelog: See CHANGELOG.md
 Modrinth disclosures: derivative content: yes, compatibility add-on; no upstream assets copied. AI content: nearly all implementation and page text was AI-written; user provided design/direction. LIKELY REJECTED because the project is primarily AI-written under the stated policy.
 Icon/gallery: user supplies 400x400 icon and real screenshots; no AI images
