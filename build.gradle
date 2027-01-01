@@ -1,0 +1,69 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+	id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+	archivesName = project.archives_base_name
+}
+
+loom {
+	runs {
+		server {
+			server()
+			runDir "run"
+			vmArg "-Xmx1G"
+			vmArg "-XX:MaxMetaspaceSize=384m"
+		}
+	}
+}
+
+repositories {
+	maven { url 'https://maven.nucleoid.xyz' }
+	maven { url 'https://api.modrinth.com/maven' }
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	implementation "maven.modrinth:oceans-delight-expanded:${project.oceansdelight_version}"
+	implementation("maven.modrinth:farmers-delight-refabricated:${project.farmersdelight_version}") {
+		exclude(group: "net.fabricmc")
+	}
+
+	implementation include('eu.pb4:factorytools:0.11.2+26.2')
+	implementation 'eu.pb4:polymer-core:0.17.5+26.2'
+	implementation 'eu.pb4:polymer-blocks:0.17.5+26.2'
+	implementation 'eu.pb4:polymer-resource-pack:0.17.5+26.2'
+	implementation 'eu.pb4:polymer-resource-pack-extras:0.17.5+26.2'
+	implementation 'eu.pb4:polymer-autohost:0.17.5+26.2'
+	implementation 'eu.pb4:polymer-virtual-entity:0.17.5+26.2'
+}
+
+processResources {
+	inputs.property "version", project.version
+	filesMatching("fabric.mod.json") {
+		expand "version": project.version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+}
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+	from("LICENSE") {
+		rename { "${it}_${project.base.archivesName.get()}" }
+	}
+}

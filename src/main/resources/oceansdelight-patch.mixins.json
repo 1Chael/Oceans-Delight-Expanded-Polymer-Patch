@@ -1,0 +1,16 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "com.phoen1x.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"ODTabsMixin",
+		"OceansDelightMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

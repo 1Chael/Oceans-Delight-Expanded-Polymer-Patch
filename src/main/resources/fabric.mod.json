@@ -1,0 +1,29 @@
+{
+	"schemaVersion": 1,
+	"id": "oceansdelight-patch",
+	"version": "${version}",
+	"name": "OceansDelight-Patch",
+	"description": "A Polymer Patch mod for Ocean's Delight: Expanded.",
+	"contact": {
+		"homepage": "https://modrinth.com/mod/oceans-delight-expanded",
+		"sources": "https://github.com/lyricalfrog3/oceans_delight_expanded"
+	},
+	"license": "MIT",
+	"environment": "server",
+	"entrypoints": {
+		"main": [
+			"com.phoen1x.impl.OceansDelightPatch"
+		]
+	},
+	"mixins": [
+		"oceansdelight-patch.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*",
+		"oceansdelight": "*",
+		"farmersdelight": "*"
+	}
+}
